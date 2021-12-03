@@ -1,1 +1,3 @@
-Welcome to the magic-byte wiki!
+1. What Is The Magic-Byte
+2. How To Use It
+3. FAQ
