@@ -12,13 +12,15 @@ public class Student {
     // getter and setter ...
 }
 
-```java、
+```
 
 当我们定义好传输对象。和具体传输细节后。
 我们需要将每个字段都按照协议解析到字节数组中。 如下
-byte bytes[] = new byte[] {name_bytes, length_bytes, phones_bytes, age};
 
+```java
+byte bytes[] = new byte[] {name_bytes, length_bytes, phones_bytes, age};
 ```
+
 然后再打包发送出数据, 在解码过程中 还需要处理字节转换/大小端/空值处理等等。
 但如果引入 `Magic-Byte` 一切都会变得很简单。
 我们需要在对象定义时同时描述字段使用字节数量，上面代码将会定义如下：
