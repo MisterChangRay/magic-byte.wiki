@@ -50,6 +50,3 @@ void main() {
 }
 ```
 怎么样，是不是很简单！~
-
-2. How To Use It
-3. FAQ
