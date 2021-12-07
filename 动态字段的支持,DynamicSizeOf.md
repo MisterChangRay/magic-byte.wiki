@@ -15,5 +15,5 @@ public class Teacher {
 但是需要注意以下几点：
 * 对象序列化字节时，如果 `sizeOfStucent=0 && students.size() > 0`, 框架会自动设置列表大小到 `sizeOfStucent` 属性
 * 对象序列化字节时，如果 `sizeOfStucent>0 && students.size() > 0`, 框架会使用 `sizeOfStucent` 属性值序列化, 多的元素将会被移除
-* dynamicSizeOf 和 size 不能并存
+* dynamicSizeOf属性 和 size属性 不能并存
 * dynamicSizeOf 可以使用在 list, array, string 这三种数据类型中
