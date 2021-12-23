@@ -27,6 +27,7 @@ byte bytes[] = new byte[] {name_bytes, length_bytes, phones_bytes, age};
 * 空值,默认值处理
 * 数组溢出处理
 * 数组填充对齐处理
+
 这些问题其实就是一个又一个的IF/ELSE, 它们到处充斥在代码中。显得臃肿。
 
 但如果引入 `Magic-Byte` 一切都会变得很简单。
