@@ -6,6 +6,13 @@ public class Teacher {
    private int sizeOfStucent;
    @MagicField(order = 2, dynamicSizeOf = 2)
    private List<Student> students;
+   
+   // string 也支持变长哟
+   @MagicField(order = 3)
+   private int sizeOfName;
+   // string 长度取 sizeOfName; 需要注意的是这里是字节数, 不是字符数
+   @MagicField(order = 4, dynamicSizeOf = 3)
+   private String name;
 }
 ```
 在传输时, students 是不确定的。
