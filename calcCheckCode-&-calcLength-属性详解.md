@@ -4,7 +4,7 @@ V2.1.0新增属性
 值得一提的是，整个数据结构中， 目前 `calcCheckCode & calcLength` 只能使用一次，即只能存在一个长度字段和一个校验和字段。
 
 请注意：
-`calcCheckCode`仅适用于 `byte,short,int,long`,
+`calcCheckCode`仅适用于 `byte,short,int,long`;
 `calcLength`仅适用于`byte,short,int`
  
 在序列化时, `magic-byte` 将会进行以下操作:
