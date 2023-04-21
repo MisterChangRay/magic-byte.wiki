@@ -3,7 +3,7 @@
 >  1. 显示声明可以避免随意字段顺序调整而造成的异常问题，通常显示申明更容易发现并定位问题
 >  2. 也是最重要的一点，java 反射获取的字段是不保证顺序的，这一点在jdk文档中有说明。具体参阅：
    - https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getFields--
-    - https://stackoverflow.com/questions/5001172/java-reflection-getting-fields-and-methods-in-declaration-order
+   - https://stackoverflow.com/questions/5001172/java-reflection-getting-fields-and-methods-in-declaration-order
 
 所以这里值得区一提的是, ordre 声明顺序 不一定等于字段定义顺序。 
 
