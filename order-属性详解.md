@@ -1,9 +1,18 @@
-类字段属性中的 `order` 声明将会影响字段序列化顺序。 这里值得区分的是, ordre 声明顺序 不等于字段定义顺序。 
-事实上框架在解析完所有字段后将会自动将字段按照`order`字段进行排序。
+结构体字段中的 `order` 属性声明顺序将会是实际段序列化顺序。该字段存在有以下意义:
 
+>  1. 显示声明可以避免随意字段顺序调整而造成的异常问题，通常显示申明更容易发现并定位问题
+>  2. 也是最重要的一点，java 反射获取的字段是不保证顺序的，这一点在jdk文档中有说明。具体参阅：
+   - https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html#getFields--
+    - https://stackoverflow.com/questions/5001172/java-reflection-getting-fields-and-methods-in-declaration-order
 
-其实最佳实践是：
+所以这里值得区一提的是, ordre 声明顺序 不一定等于字段定义顺序。 
+
+事实上框架在解析完所有字段后，将会再将所有字段按照`order`进行重新排序
+
+所以最佳实践是：
+
 虽然 `order`要求递增，但却是不必要求严格的 increment.
+
 如以下定义:
 ```java
 @MagicClass()
