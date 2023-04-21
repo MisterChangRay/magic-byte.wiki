@@ -18,9 +18,9 @@ public class Teacher {
 ```
 
 框架关于集合的支持情况如下：
-* 支持List&Array
-* 不支持二维数组`int[][]`或者 `List<List>` 容器嵌套
-* 不支持`String[]` 和 `List<String>`
+* 仅支持List&Array
+* 不支持一维以上数组，如`int[][]`或者 `List<List>` 容器嵌套
+* 由于String本就不是定长，所以不支持`String[]` 和 `List<String>`
 * 支持自定义的数据类型
 * 不支持MAP
 
