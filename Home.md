@@ -53,8 +53,8 @@ public class Student {
 ```java
 void main() {
     Student student1 = new Student();
-    byte[] bytes = Magic.unpack(student); // 对象转换为字节数组
-    Student student2 = Magic.pack(bytes, School.class); // 字节数组转换为对象
+    byte[] bytes = MagicByte.unpack(student); // 对象转换为字节数组
+    Student student2 = MagicByte.pack(bytes, School.class); // 字节数组转换为对象
 }
 ```
 怎么样，是不是很简单！~
