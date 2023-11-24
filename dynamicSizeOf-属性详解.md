@@ -15,9 +15,9 @@ public class Teacher {
    private String name;
 }
 ```
-在传输时, students 是不确定的。
-所以这个时候，可以指定 `students` 大小由 第一个字段 `sizeOfStucent`来确定。
-这样在解析的时候就会很明确学生个数啦。
+在以上结构中, students 是不确定(变长的)。
+此时，可以指定 `students` 大小由 第一个字段 `sizeOfStucent`来确定。
+这样在解析的时候就可以拿到`students`的成员个数了。
 
 但是需要注意以下几点：
 * dynamicSizeOf 序列化时， 引用值为真实序列化个数。
