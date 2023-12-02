@@ -4,14 +4,14 @@
 public class Teacher {
    @MagicField(order = 1)
    private int sizeOfStucent;
-   @MagicField(order = 2, dynamicSizeOf = 2)
+   @MagicField(order = 2, dynamicSizeOf = "sizeOfStucent")
    private List<Student> students;
    
    // string 也支持变长哟
    @MagicField(order = 3)
    private int sizeOfName;
    // string 长度取 sizeOfName; 需要注意的是这里是字节数, 不是字符数
-   @MagicField(order = 4, dynamicSizeOf = 3)
+   @MagicField(order = 4, dynamicSizeOf = "sizeOfName")
    private String name;
 }
 ```
@@ -24,7 +24,7 @@ public class Teacher {
 * 对象序列化字节时，如果 `sizeOfStucent>0 && students.size() > 0`, 框架会使用 `sizeOfStucent` 属性值序列化, 多的元素将会被移除
 * dynamicSizeOf 属性 和 size属性 不能并存
 * dynamicSizeOf 可以使用在 list, array, string 这三种数据类型中
-* dynamicSizeOf 引用的字段类型仅能为 `byte, short, int`, 它们分别为 1字节,2字节,4字节。
+* dynamicSizeOf 引用的字段类型仅能为 `byte, short, int, UNumber`, 它们分别为 1字节,2字节,4字节和自定义字节数。
 * dynamicSizeOf 不可引用其他类中的字段, 仅能引用当前类字段且字段声明顺序必须位于当前字段前。
 
 实际序列化举例：
