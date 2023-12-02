@@ -1,13 +1,14 @@
-在某些开发过程中，为了节省网络传输流量。可能存在一些动态的字段，如以下定义:
+在开发过程中，可以定义一些动态的字段解析，如以下定义:
 
 ```java
 public class Teacher {
    @MagicField(order = 1)
    private int sizeOfStucent;
+   // 这里引用当前对象sizeOfStucent 属性
    @MagicField(order = 2, dynamicSizeOf = "sizeOfStucent")
    private List<Student> students;
    
-   // string 也支持变长哟
+   // string 也支持变长
    @MagicField(order = 3)
    private int sizeOfName;
    // string 长度取 sizeOfName; 需要注意的是这里是字节数, 不是字符数
@@ -15,11 +16,15 @@ public class Teacher {
    private String name;
 }
 ```
-在以上结构中, students 是不确定(变长的)。
-此时，可以指定 `students` 大小由 第一个字段 `sizeOfStucent`来确定。
-这样在解析的时候就可以拿到`students`的成员个数了。
+在以上结构中, students 的成员数是通过取`sizeOfStucent`得到的。
 
-但是需要注意以下几点：
+
+此结构需要注意以下几点：
+* dynamicSizeOf 支持绝对路径引用和相对路径
+  * `"a"` 是指当前对象的 a 属性
+  * `"a.b"` 是指当前对象的 a 属性指向对象的 b 属性
+  * `"#a"` 是指从根路径查开始查找a属性
+  * `"#a.b"` 是指根路径对象的 a 属性所指向对象的 b 属性
 * dynamicSizeOf 序列化时， 引用值为真实序列化个数。
 * 对象序列化字节时，如果 `sizeOfStucent>0 && students.size() > 0`, 框架会使用 `sizeOfStucent` 属性值序列化, 多的元素将会被移除
 * dynamicSizeOf 属性 和 size属性 不能并存
