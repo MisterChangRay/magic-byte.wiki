@@ -41,8 +41,8 @@ public class TestFunctional {
      * @param data 
      * @return  返回计算结果
      */
-    public static long checker(byte[] data) {
-        return 0x3341;
+    public static byte[] checker(byte[] data) {
+        return new byte[]{0x33, 0x41};
     }
 }
 
