@@ -11,7 +11,7 @@ public class Teacher {
     private String name;
     @MagicField(order = 5)
     private int phoneSize;
-    @MagicField(order = 7, dynamicSizeOf = 5)
+    @MagicField(order = 7, dynamicSizeOf = "phoneSize")
     private long[] phones;
     // setter getter
 }
