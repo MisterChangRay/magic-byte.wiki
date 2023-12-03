@@ -17,7 +17,7 @@ public class Student {
 ```
 
 ### 2. 约定协议细节以及出具协议文档
-### 3. 开始进行协议对接，对接时需要将字段都按照协议解析和格式化，如下
+### 3. 开始进行协议对接，对接时需要将所有数据都按照约定进行处理解析和格式化，如下
 
 ```java
 byte bytes[] = new byte[] {name_bytes, length_bytes, phones_bytes, age};
